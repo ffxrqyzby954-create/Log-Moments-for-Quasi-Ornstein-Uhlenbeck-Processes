@@ -1,0 +1,129 @@
+\documentclass[10pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\ifdefined\pdfglyphtounicode
+\IfFileExists{glyphtounicode-cmr.tex}{\input{glyphtounicode-cmr.tex}}{}
+\pdfgentounicode=1
+\fi
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,array,enumitem,longtable,calc}
+\usepackage{xspace}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=5pt}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\ri}{\operatorname{ri}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\co}{\preceq_{\mathrm{cx}}}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\SSM}{\mathcal S}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\NWZ}{Nutz, Wang and Zhang\xspace}
+\newcommand{\sectiontitle}[1]{\section{#1}}
+\newcommand{\AW}{\mathcal{AW}_1}
+\title{Pointwise and interval log moments for the Langevin equation}
+\author{Zhouding Liu}
+\date{Preliminary Research Draft, December 31, 2026}
+\keywords{Quasi Ornstein--Uhlenbeck process, stationary increments, Langevin equation, logarithmic moment, Poisson shot noise}
+\begin{document}
+\begin{abstract}
+We construct smooth stationary-increment noise with uniformly bounded moments of every positive order below one for which the Langevin equation has no stationary solution at any positive damping rate. All pointwise logarithmic moments are uniformly bounded. Narrow Poisson pulses separate the size seen at a deterministic time from the area seen by the equation. Conversely, a single logarithmic moment involving the absolute integral over a unit interval suffices for existence.
+\end{abstract}
+\maketitle
+
+\section{Pointwise moments}
+Let $N$ be a jointly measurable real process on $\R$, with stationary increments in finite-dimensional law and $N_0=0$. For $\lambda>0$ consider a finite strictly stationary process $X$ satisfying
+\begin{equation}\label{eq:ou}
+ X_t-X_s=-\lambda\int_s^t X_u\,\dd u+N_t-N_s,\qquad s<t.
+\end{equation}
+Integrals are pathwise Lebesgue integrals. Barndorff-Nielsen and Basse-O'Connor \cite[Remark 2.2]{BO} ask whether finite log moments of $N_t$ suffice for existence, as they do for L\'evy noise.
+
+\begin{theorem}
+There is such a noise $N$ with smooth paths and, for $0<p<1$ and $q>0$,
+\[
+ \sup_t\E|N_t|^p<\infty,\qquad
+ \sup_t\E\big[\log^q(1+|N_t|)\big]<\infty,
+\]
+for which \eqref{eq:ou} has no stationary solution for any $\lambda>0$, even on an extension of the probability space and without any adaptedness requirement.
+\end{theorem}
+\begin{proof}
+Take a stationary Poisson point process of rate one on the line, with independent marks of tail $\Pp(H>h)=1/h$ for $h\ge1$. Write $(T_j,H_j)$ for the marked points. Choose a nonnegative $\phi\in C_c^\infty((-1,1))$ of integral one. Set
+\[
+ w(h)=\tfrac14 e^{-h^2},\qquad
+ Z_t=\sum_j \frac{e^{H_j}}{w(H_j)}\phi\left(\frac{t-T_j}{w(H_j)}\right),
+ \qquad N_t=Z_t-Z_0.
+\]
+The sum is locally finite because all radii are at most $1/4$. The field $Z$ is stationary, and its restrictions to sets separated by more than $1/2$ are independent. In particular $N$ has stationary increments. Subadditivity and the Poisson intensity formula give
+\[
+ \E Z_t^p\le \left(\int\phi(v)^p\,\dd v\right)
+ \E\big[e^{pH}w(H)^{1-p}\big]<\infty
+\]
+by quadratic decay. Both moment claims follow since $|N_t|^p\le Z_t^p+Z_0^p$ and $\log^q(1+x)\le C_{p,q}(1+x^p)$ for $x\ge0$.
+
+Each pulse has area $e^H$. For integers $k\ge1$ look for a center in $[-k-3/4,-k-1/4]$ with $H>\max\{1,2\lambda(k+1)\}$. These independent events have probabilities asymptotic to $1/(4\lambda k)$, so infinitely many occur almost surely. On each success the entire pulse lies in $[-k-1,-k]$ and contributes more than $e^{\lambda(k+1)}$ to the following integral. Thus
+\begin{equation}\label{eq:area}
+ \int_{-\infty}^0 e^{\lambda s} Z_s\,\dd s=\infty\quad\text{almost surely}.
+\end{equation}
+Taking a countable intersection over positive rational rates and using monotonicity gives this simultaneously for all $\lambda>0$.
+
+If $X$ solves \eqref{eq:ou}, apply the integrating factor to $X-Z$ on $[-n,0]$ to get
+\begin{equation}\label{eq:identity}
+ X_0=Z_0+e^{-\lambda n}(X_{-n}-Z_{-n})-\lambda\int_{-n}^0 e^{\lambda s}Z_s\,\dd s.
+\end{equation}
+Indeed $X-Z$ has derivative $-\lambda X$ in its absolutely continuous version. If the equation holds almost surely for each fixed pair of endpoints, Fubini gives agreement with this version almost everywhere in time and the endpoint identities give agreement at $-n,0$. By separate stationarity of $X$ and $Z$ the middle term tends to zero in probability. The right side tends to $-\infty$ in probability by \eqref{eq:area}, a contradiction.
+\end{proof}
+
+\begin{remark}
+Condition (2.3) of \cite[Theorem 2.2 and Remark 3.1]{V} bounds $\E[(\log^+|N_t|)^{2+\delta}]$ uniformly on $[0,1]$. The example satisfies this for every $\delta>0$ and contradicts the sufficiency assertion in that preprint. The final step of that proof passes from integer times to arbitrary times. A pointwise probability estimate there gives no control of the pulses within a unit interval. Indeed the moment bound and Borel--Cantelli give $e^{-\lambda n}Z_{-n}\to0$ almost surely, yet integration by parts yields
+\[
+ \int_{-n}^0 e^{\lambda s}\,\dd N_s
+ =Z_0-e^{-\lambda n}Z_{-n}-\lambda\int_{-n}^0 e^{\lambda s} Z_s\,\dd s
+ \longrightarrow-\infty
+\]
+almost surely. Thus the defining improper integral for the class $\mathcal G_\lambda$ of \cite{V} fails.
+\end{remark}
+
+\section{An interval condition}
+\begin{proposition}
+If $N$ has locally integrable paths and
+$\E\log(1+|N_1|+\int_0^1 |N_u|\,\dd u)<\infty$, then for each $\lambda>0$ a stationary solution is
+\[
+ X_t=N_t-\lambda\int_{-\infty}^t e^{-\lambda(t-s)}N_s\,\dd s
+     =\lambda\int_0^\infty e^{-\lambda u}(N_t-N_{t-u})\,\dd u .
+\]
+It is unique up to indistinguishability among stationary solutions driven by the same $N$ satisfying \eqref{eq:ou} pathwise.
+\end{proposition}
+\begin{proof}
+Put $B_k=|N_{k+1}-N_k|+\int_0^1|N_{k+u}-N_k|\,\dd u$. The $B_k$ have a common law. Indeed path integrals over finite intervals can be recovered by averaging evaluations at independent uniform times conditionally on the path, by the strong law. Joint measurability thus lets us use finite-dimensional stationarity of increments for these integrals as well.
+
+For $0<\eps<\lambda$, integrability of $\log(1+B_0)$ gives $\sum_{j\ge1}\Pp(B_{-j}>e^{\eps j})<\infty$. Almost surely $B_{-j}=O(e^{\eps j})$. Summing endpoint increments gives $|N_{-j}|=O(e^{\eps j})$, so the same bound holds for the integral of $|N|$ over $[-j,-j+1]$. Both displayed integrals defining $X$ converge absolutely for every $t$. The first convolution, before multiplication by $\lambda$, has derivative $X_t$ almost everywhere by local absolute continuity. This proves \eqref{eq:ou}. The second formula gives strict stationarity by the same sampling argument for finite truncations followed by passage to the limit. The difference of any two solutions is $Ce^{-\lambda t}$. Evaluating at $-n$ and multiplying by $e^{-\lambda n}$ shows that the constant $C$ is a limit in probability of variables tending to zero, hence vanishes almost surely.
+\end{proof}
+\begin{thebibliography}{2}
+\bibitem{BO} O. E. Barndorff-Nielsen and A. Basse-O'Connor, \emph{Quasi Ornstein--Uhlenbeck processes}, \href{https://arxiv.org/abs/0912.3091v2}{arXiv:0912.3091v2}.
+\bibitem{V} L. Viitasaari, \emph{Representation of stationary and stationary increment processes via Langevin equation and self-similar processes}, \href{https://arxiv.org/abs/1407.6521v4}{arXiv:1407.6521v4}.
+\end{thebibliography}
+\end{document}
